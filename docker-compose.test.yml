@@ -1,0 +1,16 @@
+services:
+  entaneer-test-db:
+    image: postgres:16-alpine
+    container_name: entaneer-mind-test-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: entaneer
+      POSTGRES_PASSWORD: entaneer_test_pw
+      POSTGRES_DB: entaneer_mind_test
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U entaneer -d entaneer_mind_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 10

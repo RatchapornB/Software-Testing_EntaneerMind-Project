@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets (PDPA / Security)
+.env
+.env.*
+!.env.example
+
+# Build & Coverage outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
